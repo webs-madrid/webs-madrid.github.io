@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#14213d">
+<title>Ruta · Martes 1 de diciembre · Centro</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%2314213d%22/%3E%3C/svg%3E">
+<style>
+:root{--tinta:#14213d;--papel:#f4f2ee;--tarjeta:#fff;--linea:#e2ded6;--suave:#606773;--acento:#e76f51;--ok:#2a9d8f;--int:#e9c46a;--ven:#264653;--no:#9b2226;
+  --f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.45 var(--f);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.cab{position:sticky;top:0;z-index:5;background:var(--tinta);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+.cab h1{margin:0;font-size:19px;line-height:1.2}
+.cab p{margin:3px 0 0;color:#c9d0de;font-size:13.5px}
+.barra{height:6px;background:rgba(255,255,255,.15);border-radius:9px;margin-top:9px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--acento);transition:width .3s}
+main{padding:12px 12px 140px;max-width:640px;margin:0 auto}
+.nota-dia{background:#fff6e5;border:1px solid #f1d9a8;border-radius:12px;padding:10px 12px;font-size:14px;margin:4px 0 12px}
+.tramo{margin:18px 4px 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.tramo h2{margin:0;font-size:17px}
+.tramo span{color:var(--suave);font-size:13.5px}
+.mapas{display:flex;flex-wrap:wrap;gap:6px;margin:0 4px 10px}
+.mapas a{font-size:13px;font-weight:600;text-decoration:none;border:1.5px solid var(--linea);background:#fff;border-radius:999px;padding:6px 11px}
+.parada{background:var(--tarjeta);border:1px solid var(--linea);border-radius:16px;padding:14px 14px 12px;margin-bottom:10px;box-shadow:0 1px 3px rgba(20,33,61,.05)}
+.parada[data-marca=visitada]{border-left:6px solid var(--ok)}
+.parada[data-marca=interesado]{border-left:6px solid var(--int)}
+.parada[data-marca=vendido]{border-left:6px solid var(--ven);background:#eef6f7}
+.parada[data-marca=no_interesa]{opacity:.62}
+.arriba{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--suave)}
+.num{width:28px;height:28px;border-radius:50%;background:var(--tinta);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.hora{font-weight:700;color:var(--tinta);font-variant-numeric:tabular-nums}
+.precio{margin-left:auto;font-weight:700;color:var(--tinta);white-space:nowrap}
+.parada h3{margin:8px 0 4px;font-size:19px;line-height:1.2}
+.diag{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#fde8e2;color:#8a2d14}
+.diag.web{background:#e4f1ef;color:#1d5f56}
+.gancho{margin:9px 0 10px;padding:9px 11px;border-radius:10px;background:#f6f3ec;font-size:15px}
+.dato{display:flex;gap:8px;margin:4px 0;font-size:14.5px}
+.dato b{min-width:20px;color:var(--suave);font-weight:600}
+.dato a{text-decoration:underline;text-underline-offset:3px}
+.botones{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
+.botones a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px}
+.demo{background:var(--acento);color:#fff}
+.llegar{border:1.5px solid var(--tinta)}
+details.guion{margin:10px 0 0;font-size:14.5px}
+details.guion summary{cursor:pointer;font-weight:700;color:var(--suave)}
+details.guion ol{margin:8px 0 0;padding-left:20px}
+details.guion li{margin-bottom:6px}
+.marcas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.marcas button{font:600 13px var(--f);min-height:46px;border-radius:11px;border:1.5px solid var(--linea);background:#fff;color:var(--tinta);cursor:pointer;padding:4px}
+.marcas button[aria-pressed=true][data-m=visitada]{background:var(--ok);border-color:var(--ok);color:#fff}
+.marcas button[aria-pressed=true][data-m=interesado]{background:var(--int);border-color:var(--int)}
+.marcas button[aria-pressed=true][data-m=vendido]{background:var(--ven);border-color:var(--ven);color:#fff}
+.marcas button[aria-pressed=true][data-m=no_interesa]{background:var(--no);border-color:var(--no);color:#fff}
+.nota{width:100%;margin-top:8px;font:15px var(--f);border:1.5px solid var(--linea);border-radius:10px;padding:10px}
+.pie{position:fixed;left:0;right:0;bottom:0;background:rgba(244,242,238,.96);backdrop-filter:blur(8px);border-top:1px solid var(--linea);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.pie .dentro{max-width:640px;margin:0 auto;display:grid;gap:6px}
+.enviar{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:#1f9d55;color:#fff;font-weight:800;font-size:16px;text-decoration:none}
+.pie small{color:var(--suave);text-align:center;font-size:12.5px}
+.pie button{font:600 12.5px var(--f);background:none;border:0;color:var(--suave);text-decoration:underline;cursor:pointer}
+:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="cab">
+  <h1>Martes 1 de diciembre · Centro</h1>
+  <p>28 negocios · unos 1.4 km a pie · <span id="progreso">0 visitados</span></p>
+  <div class="barra"><i id="barra"></i></div>
+</header>
+<main>
+  <div class="tramo"><h2>Mañana</h2><span>10:00–11:30 · 14 paradas</span></div>
+  <div class="mapas"><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=40.424991,-3.709030&amp;destination=40.425131,-3.704711&amp;waypoints=40.424247,-3.708572%7C40.425053,-3.707287%7C40.424154,-3.706995%7C40.424092,-3.706469%7C40.424337,-3.706119%7C40.424466,-3.706065%7C40.424610,-3.706003%7C40.424344,-3.704471" target="_blank" rel="noopener">Recorrido en Google Maps (1/2)</a><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=40.425501,-3.704741&amp;destination=40.426345,-3.704534&amp;waypoints=40.426125,-3.704161%7C40.426269,-3.704467" target="_blank" rel="noopener">Recorrido en Google Maps (2/2)</a></div>
+  <article class="parada" id="p-osm-n266169121" data-id="osm-n266169121">
+    <div class="arriba"><span class="num">1</span><span class="hora">10:00</span><span>Academia</span><span class="precio">50 €/mes</span></div>
+    <h3>Conservatorio Profesional de Música Amaniel</h3>
+    <span class="diag">Su web no permite apuntarse online</span>
+    <p class="gancho">Tu web no deja apuntarse online; con esta, los alumnos reservan su clase de prueba y se apuntan online, también fuera de horario.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Conservatorio%20Profesional%20de%20M%C3%BAsica%20Amaniel%2C%20Calle%20de%20Amaniel%202%2C%2028015%20Madrid" target="_blank" rel="noopener">Calle de Amaniel 2, 28015 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+<p class="dato"><b>Tel.</b><a href="tel:+34915312843">915 31 28 43</a></p>    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/conservatorio-profesional-de-musica-aman-9121/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Conservatorio%20Profesional%20de%20M%C3%BAsica%20Amaniel%2C%20Calle%20de%20Amaniel%202%2C%2028015%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 50 €/mes o 500 €/año</summary><ol><li>Entra con la demo de Conservatorio Profesional de Música Amaniel abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para Conservatorio Profesional de Música Amaniel; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Tu web no deja apuntarse online; con esta, los alumnos reservan su clase de prueba y se apuntan online, también fuera de horario.</li><li>Enséñale la clase de prueba y la inscripción online, y los avisos a las familias.</li><li>Pregúntale cómo se apuntan ahora los alumnos nuevos y cuántos mensajes se quedan sin contestar, y escucha.</li><li>El trato: Te la monto gratis. Son 50 € al mes con IVA, sin permanencia, o 500 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Conservatorio Profesional de Música Amaniel">
+  </article>
+  <article class="parada" id="p-osm-n2678581205" data-id="osm-n2678581205">
+    <div class="arriba"><span class="num">2</span><span class="hora">10:07</span><span>Gestoría y asesoría</span><span class="precio">90 €/mes</span></div>
+    <h3>e3</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, los clientes nuevos piden presupuesto y se dan de alta sin pasar por la oficina.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=e3%2C%20Calle%20de%20los%20Reyes%203%2C%2028015%20Madrid" target="_blank" rel="noopener">Calle de los Reyes 3, 28015 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/e3-1205/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=e3%2C%20Calle%20de%20los%20Reyes%203%2C%2028015%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 90 €/mes o 900 €/año</summary><ol><li>Entra con la demo de e3 abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para e3; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Quien te busca en el móvil no encuentra tu web; con esta, los clientes nuevos piden presupuesto y se dan de alta sin pasar por la oficina.</li><li>Enséñale el alta online de clientes, el presupuesto al momento y los avisos de vencimientos.</li><li>Pregúntale cómo les llegan ahora los clientes nuevos, y escucha.</li><li>El trato: Te la monto gratis. Son 90 € al mes con IVA, sin permanencia, o 900 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de e3">
+  </article>
+  <article class="parada" id="p-osm-n14290817181" data-id="osm-n14290817181">
+    <div class="arriba"><span class="num">3</span><span class="hora">10:14</span><span>Peluquería y estética</span><span class="precio">50 €/mes</span></div>
+    <h3>UU nails</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=UU%20nails%2C%20Traves%C3%ADa%20de%20las%20Pozas%2C%2028004%20Madrid" target="_blank" rel="noopener">Travesía de las Pozas, 28004 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/uu-nails-7181/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=UU%20nails%2C%20Traves%C3%ADa%20de%20las%20Pozas%2C%2028004%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 50 €/mes o 500 €/año</summary><ol><li>Entra con la demo de UU nails abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para UU nails; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Quien te busca en el móvil no encuentra tu web; con esta, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</li><li>Enséñale la carta de servicios con precios, la reserva 24/7 sin comisiones y el recordatorio.</li><li>Pregúntale cómo gestiona ahora las citas y si usa Booksy, Treatwell o Fresha, y escucha.</li><li>El trato: Te la monto gratis. Son 50 € al mes con IVA, sin permanencia, o 500 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de UU nails">
+  </article>
+  <article class="parada" id="p-osm-n9828711117" data-id="osm-n9828711117">
+    <div class="arriba"><span class="num">4</span><span class="hora">10:21</span><span>Barbería</span><span class="precio">50 €/mes</span></div>
+    <h3>Barbería Top</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, tus clientes reservan a cualquier hora sin llamarte y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Barber%C3%ADa%20Top%2C%20Calle%20de%20la%20Cruz%20Verde%2024%2C%2028004%20Madrid" target="_blank" rel="noopener">Calle de la Cruz Verde 24, 28004 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Hoy: 10:00–15:00 y 16:00–20:00</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/barberia-top-1117/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Barber%C3%ADa%20Top%2C%20Calle%20de%20la%20Cruz%20Verde%2024%2C%2028004%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 50 €/mes o 500 €/año</summary><ol><li>Entra con la demo de Barbería Top abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para Barbería Top; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Quien te busca en el móvil no encuentra tu web; con esta, tus clientes reservan a cualquier hora sin llamarte y les llega un recordatorio.</li><li>Enséñale la reserva de cita sin comisiones y el recordatorio por WhatsApp.</li><li>Pregúntale cómo lleva ahora las citas y si usa Booksy o alguna app que le cobre, y escucha.</li><li>El trato: Te la monto gratis. Son 50 € al mes con IVA, sin permanencia, o 500 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Barbería Top">
+  </article>
+  <article class="parada" id="p-osm-n2665127470" data-id="osm-n2665127470">
+    <div class="arriba"><span class="num">5</span><span class="hora">10:28</span><span>Peluquería y estética</span><span class="precio">50 €/mes</span></div>
+    <h3>Jade</h3>
+    <span class="diag">Su web no permite reservar online</span>
+    <p class="gancho">Tu web no deja reservar online; con esta, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Jade%2C%20Calle%20del%20Pez%2027%2C%2028004%20Madrid" target="_blank" rel="noopener">Calle del Pez 27, 28004 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/jade-7470/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Jade%2C%20Calle%20del%20Pez%2027%2C%2028004%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 50 €/mes o 500 €/año</summary><ol><li>Entra con la demo de Jade abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para Jade; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Tu web no deja reservar online; con esta, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</li><li>Enséñale la carta de servicios con precios, la reserva 24/7 sin comisiones y el recordatorio.</li><li>Pregúntale cómo gestiona ahora las citas y si usa Booksy, Treatwell o Fresha, y escucha.</li><li>El trato: Te la monto gratis. Son 50 € al mes con IVA, sin permanencia, o 500 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Jade">
+  </article>
+  <article class="parada" id="p-osm-n8097336084" data-id="osm-n8097336084">
+    <div class="arriba"><span class="num">6</span><span class="hora">10:34</span><span>Barbería</span><span class="precio">50 €/mes</span></div>
+    <h3>Barbers Bárbaro</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, tus clientes reservan a cualquier hora sin llamarte y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Barbers%20B%C3%A1rbaro%2C%20Calle%20de%20Minas%204%2C%2028004%20Madrid" target="_blank" rel="noopener">Calle de Minas 4, 28004 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+<p class="dato"><b>Tel.</b><a href="tel:+34626379091">626 379 091</a></p>    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/barbers-barbaro-6084/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Barbers%20B%C3%A1rbaro%2C%20Calle%20de%20Minas%204%2C%2028004%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 50 €/mes o 500 €/año</summary><ol><li>Entra con la demo de Barbers Bárbaro abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para Barbers Bárbaro; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Quien te busca en el móvil no encuentra tu web; con esta, tus clientes reservan a cualquier hora sin llamarte y les llega un recordatorio.</li><li>Enséñale la reserva de cita sin comisiones y el recordatorio por WhatsApp.</li><li>Pregúntale cómo lleva ahora las citas y si usa Booksy o alguna app que le cobre, y escucha.</li><li>El trato: Te la monto gratis. Son 50 € al mes con IVA, sin permanencia, o 500 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Barbers Bárbaro">
+  </article>
+  <article class="parada" id="p-osm-n3361634131" data-id="osm-n3361634131">
+    <div class="arriba"><span class="num">7</span><span class="hora">10:40</span><span>Peluquería y estética</span><span class="precio">50 €/mes</span></div>
+    <h3>Hair People</h3>
+    <span class="diag">Su web depende de Booksy, que le cobra comisión o cuota</span>
+    <p class="gancho">Pagas comisión por cada reserva; con tu propia web, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Hair%20People%2C%20Calle%20de%20Minas%208%2C%2028004%20Madrid" target="_blank" rel="noopener">Calle de Minas 8, 28004 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/hair-people-4131/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Hair%20People%2C%20Calle%20de%20Minas%208%2C%2028004%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 50 €/mes o 500 €/año</summary><ol><li>Entra con la demo de Hair People abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para Hair People; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Pagas comisión por cada reserva; con tu propia web, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</li><li>Enséñale la carta de servicios con precios, la reserva 24/7 sin comisiones y el recordatorio.</li><li>Pregúntale cómo gestiona ahora las citas y si usa Booksy, Treatwell o Fresha, y escucha.</li><li>El trato: Te la monto gratis. Son 50 € al mes con IVA, sin permanencia, o 500 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Hair People">
+  </article>
+  <article class="parada" id="p-osm-n3361624783" data-id="osm-n3361624783">
+    <div class="arriba"><span class="num">8</span><span class="hora">10:45</span><span>Peluquería y estética</span><span class="precio">50 €/mes</span></div>
+    <h3>Lady Vicky</h3>
+    <span class="diag">Su web no carga</span>
+    <p class="gancho">Tu web no carga y el que te busca se va a otro; con esta, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Lady%20Vicky%2C%20Calle%20de%20Minas%2014%2C%2028004%20Madrid" target="_blank" rel="noopener">Calle de Minas 14, 28004 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/lady-vicky-4783/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Lady%20Vicky%2C%20Calle%20de%20Minas%2014%2C%2028004%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 50 €/mes o 500 €/año</summary><ol><li>Entra con la demo de Lady Vicky abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para Lady Vicky; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Tu web no carga y el que te busca se va a otro; con esta, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</li><li>Enséñale la carta de servicios con precios, la reserva 24/7 sin comisiones y el recordatorio.</li><li>Pregúntale cómo gestiona ahora las citas y si usa Booksy, Treatwell o Fresha, y escucha.</li><li>El trato: Te la monto gratis. Son 50 € al mes con IVA, sin permanencia, o 500 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Lady Vicky">
+  </article>
+  <article class="parada" id="p-osm-n2717099629" data-id="osm-n2717099629">
+    <div class="arriba"><span class="num">9</span><span class="hora">10:53</span><span>Inmobiliaria</span><span class="precio">90 €/mes</span></div>
+    <h3>Hernández y Mora</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, los compradores recorren los pisos desde el móvil y los propietarios piden valoración online.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Hern%C3%A1ndez%20y%20Mora%2C%20Calle%20de%20Jes%C3%BAs%20del%20Valle%2011%2C%2028004%20Madrid" target="_blank" rel="noopener">Calle de Jesús del Valle 11, 28004 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/hernandez-y-mora-9629/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Hern%C3%A1ndez%20y%20Mora%2C%20Calle%20de%20Jes%C3%BAs%20del%20Valle%2011%2C%2028004%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 90 €/mes o 900 €/año</summary><ol><li>Entra con la demo de Hernández y Mora abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para Hernández y Mora; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Quien te busca en el móvil no encuentra tu web; con esta, los compradores recorren los pisos desde el móvil y los propietarios piden valoración online.</li><li>Enséñale los pisos con visita virtual y la valoración online, que trae vendedores.</li><li>Pregúntale de dónde les llegan hoy los propietarios que quieren vender, y escucha.</li><li>El trato: Te la monto gratis. Son 90 € al mes con IVA, sin permanencia, o 900 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Hernández y Mora">
+  </article>
+  <article class="parada" id="p-osm-n3361624780" data-id="osm-n3361624780">
+    <div class="arriba"><span class="num">10</span><span class="hora">11:00</span><span>Barbería</span><span class="precio">50 €/mes</span></div>
+    <h3>Barbers Crew</h3>
+    <span class="diag web">Su web ya permite reservar</span>
+    <p class="gancho">Tu web ya deja reservar; lo que te añado es que tus clientes reservan a cualquier hora sin llamarte y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Barbers%20Crew%2C%20Calle%20del%20Tesoro%208%2C%2028004%20Madrid" target="_blank" rel="noopener">Calle del Tesoro 8, 28004 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+<p class="dato"><b>Tel.</b><a href="tel:+34915028706">915 02 87 06</a></p>    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/barbers-crew-4780/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Barbers%20Crew%2C%20Calle%20del%20Tesoro%208%2C%2028004%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 50 €/mes o 500 €/año</summary><ol><li>Entra con la demo de Barbers Crew abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para Barbers Crew; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Tu web ya deja reservar; lo que te añado es que tus clientes reservan a cualquier hora sin llamarte y les llega un recordatorio.</li><li>Enséñale la reserva de cita sin comisiones y el recordatorio por WhatsApp.</li><li>Pregúntale cómo lleva ahora las citas y si usa Booksy o alguna app que le cobre, y escucha.</li><li>El trato: Te la monto gratis. Son 50 € al mes con IVA, sin permanencia, o 500 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Barbers Crew">
+  </article>
+  <article class="parada" id="p-osm-n8097159804" data-id="osm-n8097159804">
+    <div class="arriba"><span class="num">11</span><span class="hora">11:06</span><span>Reformas y reparaciones</span><span class="precio">90 €/mes</span></div>
+    <h3>Soriano</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, te piden presupuesto con fotos y solo te desplazas a los trabajos que valen la pena.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Soriano%2C%20Calle%20del%20Esp%C3%ADritu%20Santo%2025%2C%2028004%20Madrid" target="_blank" rel="noopener">Calle del Espíritu Santo 25, 28004 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/soriano-9804/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Soriano%2C%20Calle%20del%20Esp%C3%ADritu%20Santo%2025%2C%2028004%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 90 €/mes o 900 €/año</summary><ol><li>Entra con la demo de Soriano abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para Soriano; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Quien te busca en el móvil no encuentra tu web; con esta, te piden presupuesto con fotos y solo te desplazas a los trabajos que valen la pena.</li><li>Enséñale el presupuesto con fotos y cómo le llegan los avisos aunque esté en una obra.</li><li>Pregúntale cuántos trabajos pierde por no poder coger el teléfono en una obra, y escucha.</li><li>El trato: Te la monto gratis. Son 90 € al mes con IVA, sin permanencia, o 900 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Soriano">
+  </article>
+  <article class="parada" id="p-osm-n4874423216" data-id="osm-n4874423216">
+    <div class="arriba"><span class="num">12</span><span class="hora">11:13</span><span>Barbería</span><span class="precio">50 €/mes</span></div>
+    <h3>La Barbería de Madrid</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, tus clientes reservan a cualquier hora sin llamarte y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=La%20Barber%C3%ADa%20de%20Madrid%2C%20Calle%20del%20Dos%20de%20Mayo%2C%2028004%20Madrid" target="_blank" rel="noopener">Calle del Dos de Mayo, 28004 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/la-barberia-de-madrid-3216/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=La%20Barber%C3%ADa%20de%20Madrid%2C%20Calle%20del%20Dos%20de%20Mayo%2C%2028004%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 50 €/mes o 500 €/año</summary><ol><li>Entra con la demo de La Barbería de Madrid abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para La Barbería de Madrid; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Quien te busca en el móvil no encuentra tu web; con esta, tus clientes reservan a cualquier hora sin llamarte y les llega un recordatorio.</li><li>Enséñale la reserva de cita sin comisiones y el recordatorio por WhatsApp.</li><li>Pregúntale cómo lleva ahora las citas y si usa Booksy o alguna app que le cobre, y escucha.</li><li>El trato: Te la monto gratis. Son 50 € al mes con IVA, sin permanencia, o 500 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de La Barbería de Madrid">
+  </article>
+  <article class="parada" id="p-osm-n266170046" data-id="osm-n266170046">
+    <div class="arriba"><span class="num">13</span><span class="hora">11:19</span><span>Academia</span><span class="precio">50 €/mes</span></div>
+    <h3>Centro Autorizado Profesional de Música y Danza Música Creativa</h3>
+    <span class="diag">Su web no permite apuntarse online</span>
+    <p class="gancho">Tu web no deja apuntarse online; con esta, los alumnos reservan su clase de prueba y se apuntan online, también fuera de horario.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Centro%20Autorizado%20Profesional%20de%20M%C3%BAsica%20y%20Danza%20M%C3%BAsica%20Creativa%2C%20Calle%20de%20la%20Palma%2035%2C%2028004%20Madrid" target="_blank" rel="noopener">Calle de la Palma 35, 28004 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+<p class="dato"><b>Tel.</b><a href="tel:+34915211156">915 21 11 56</a></p>    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/centro-autorizado-profesional-de-musica--0046/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Centro%20Autorizado%20Profesional%20de%20M%C3%BAsica%20y%20Danza%20M%C3%BAsica%20Creativa%2C%20Calle%20de%20la%20Palma%2035%2C%2028004%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 50 €/mes o 500 €/año</summary><ol><li>Entra con la demo de Centro Autorizado Profesional de Música y Danza Música Creativa abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para Centro Autorizado Profesional de Música y Danza Música Creativa; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Tu web no deja apuntarse online; con esta, los alumnos reservan su clase de prueba y se apuntan online, también fuera de horario.</li><li>Enséñale la clase de prueba y la inscripción online, y los avisos a las familias.</li><li>Pregúntale cómo se apuntan ahora los alumnos nuevos y cuántos mensajes se quedan sin contestar, y escucha.</li><li>El trato: Te la monto gratis. Son 50 € al mes con IVA, sin permanencia, o 500 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Centro Autorizado Profesional de Música y Danza Música Creativa">
+  </article>
+  <article class="parada" id="p-osm-n266169676" data-id="osm-n266169676">
+    <div class="arriba"><span class="num">14</span><span class="hora">11:24</span><span>Academia</span><span class="precio">50 €/mes</span></div>
+    <h3>Escuela de Música Creativa</h3>
+    <span class="diag">Su web no permite apuntarse online</span>
+    <p class="gancho">Tu web no deja apuntarse online; con esta, los alumnos reservan su clase de prueba y se apuntan online, también fuera de horario.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Escuela%20de%20M%C3%BAsica%20Creativa%2C%20Calle%20de%20la%20Palma%2035%2C%2028004%20Madrid" target="_blank" rel="noopener">Calle de la Palma 35, 28004 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+<p class="dato"><b>Tel.</b><a href="tel:+34915211156">915 21 11 56</a></p>    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/escuela-de-musica-creativa-9676/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Escuela%20de%20M%C3%BAsica%20Creativa%2C%20Calle%20de%20la%20Palma%2035%2C%2028004%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 50 €/mes o 500 €/año</summary><ol><li>Entra con la demo de Escuela de Música Creativa abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para Escuela de Música Creativa; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Tu web no deja apuntarse online; con esta, los alumnos reservan su clase de prueba y se apuntan online, también fuera de horario.</li><li>Enséñale la clase de prueba y la inscripción online, y los avisos a las familias.</li><li>Pregúntale cómo se apuntan ahora los alumnos nuevos y cuántos mensajes se quedan sin contestar, y escucha.</li><li>El trato: Te la monto gratis. Son 50 € al mes con IVA, sin permanencia, o 500 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Escuela de Música Creativa">
+  </article>
+  <div class="tramo"><h2>Tarde</h2><span>14:30–16:00 · 14 paradas</span></div>
+  <div class="mapas"><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=40.426427,-3.704645&amp;destination=40.425689,-3.708303&amp;waypoints=40.426437,-3.704755%7C40.426477,-3.705807%7C40.425607,-3.706280%7C40.425626,-3.706595%7C40.425672,-3.707153%7C40.425559,-3.707212%7C40.425646,-3.707851%7C40.425673,-3.708145" target="_blank" rel="noopener">Recorrido en Google Maps (1/2)</a><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=40.426167,-3.708439&amp;destination=40.426727,-3.707562&amp;waypoints=40.426698,-3.708011%7C40.426761,-3.707908" target="_blank" rel="noopener">Recorrido en Google Maps (2/2)</a></div>
+  <article class="parada" id="p-osm-n3371729070" data-id="osm-n3371729070">
+    <div class="arriba"><span class="num">15</span><span class="hora">14:30</span><span>Peluquería y estética</span><span class="precio">50 €/mes</span></div>
+    <h3>Focus</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Focus%2C%20Calle%20de%20la%20Palma%2034%2C%2028004%20Madrid" target="_blank" rel="noopener">Calle de la Palma 34, 28004 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/focus-9070/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Focus%2C%20Calle%20de%20la%20Palma%2034%2C%2028004%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 50 €/mes o 500 €/año</summary><ol><li>Entra con la demo de Focus abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para Focus; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Quien te busca en el móvil no encuentra tu web; con esta, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</li><li>Enséñale la carta de servicios con precios, la reserva 24/7 sin comisiones y el recordatorio.</li><li>Pregúntale cómo gestiona ahora las citas y si usa Booksy, Treatwell o Fresha, y escucha.</li><li>El trato: Te la monto gratis. Son 50 € al mes con IVA, sin permanencia, o 500 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Focus">
+  </article>
+  <article class="parada" id="p-osm-n3729743986" data-id="osm-n3729743986">
+    <div class="arriba"><span class="num">16</span><span class="hora">14:36</span><span>Peluquería y estética</span><span class="precio">50 €/mes</span></div>
+    <h3>Ara Crinis</h3>
+    <span class="diag">Su web depende de Treatwell, que le cobra comisión o cuota</span>
+    <p class="gancho">Pagas comisión por cada reserva; con tu propia web, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Ara%20Crinis%2C%20Calle%20de%20la%20Palma%2034%2C%2028004%20Madrid" target="_blank" rel="noopener">Calle de la Palma 34, 28004 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+<p class="dato"><b>Tel.</b><a href="tel:+34919121064">919 12 10 64</a></p>    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/ara-crinis-3986/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Ara%20Crinis%2C%20Calle%20de%20la%20Palma%2034%2C%2028004%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 50 €/mes o 500 €/año</summary><ol><li>Entra con la demo de Ara Crinis abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para Ara Crinis; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Pagas comisión por cada reserva; con tu propia web, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</li><li>Enséñale la carta de servicios con precios, la reserva 24/7 sin comisiones y el recordatorio.</li><li>Pregúntale cómo gestiona ahora las citas y si usa Booksy, Treatwell o Fresha, y escucha.</li><li>El trato: Te la monto gratis. Son 50 € al mes con IVA, sin permanencia, o 500 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Ara Crinis">
+  </article>
+  <article class="parada" id="p-osm-n6967224686" data-id="osm-n6967224686">
+    <div class="arriba"><span class="num">17</span><span class="hora">14:43</span><span>Peluquería y estética</span><span class="precio">50 €/mes</span></div>
+    <h3>La Perfecta</h3>
+    <span class="diag">Su web no carga</span>
+    <p class="gancho">Tu web no carga y el que te busca se va a otro; con esta, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=La%20Perfecta%2C%20Calle%20de%20la%20Palma%2049%2C%2028004%20Madrid" target="_blank" rel="noopener">Calle de la Palma 49, 28004 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Hoy: 11:00–20:00</span></p>
+<p class="dato"><b>Tel.</b><a href="tel:+34615651935">615 651 935</a></p>    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/la-perfecta-4686/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=La%20Perfecta%2C%20Calle%20de%20la%20Palma%2049%2C%2028004%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 50 €/mes o 500 €/año</summary><ol><li>Entra con la demo de La Perfecta abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para La Perfecta; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Tu web no carga y el que te busca se va a otro; con esta, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</li><li>Enséñale la carta de servicios con precios, la reserva 24/7 sin comisiones y el recordatorio.</li><li>Pregúntale cómo gestiona ahora las citas y si usa Booksy, Treatwell o Fresha, y escucha.</li><li>El trato: Te la monto gratis. Son 50 € al mes con IVA, sin permanencia, o 500 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de La Perfecta">
+  </article>
+  <article class="parada" id="p-osm-n3371729062" data-id="osm-n3371729062">
+    <div class="arriba"><span class="num">18</span><span class="hora">14:50</span><span>Reformas y reparaciones</span><span class="precio">90 €/mes</span></div>
+    <h3>Carpintería 41</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, te piden presupuesto con fotos y solo te desplazas a los trabajos que valen la pena.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Carpinter%C3%ADa%2041%2C%20Calle%20del%20Esp%C3%ADritu%20Santo%2041%2C%2028004%20Madrid" target="_blank" rel="noopener">Calle del Espíritu Santo 41, 28004 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/carpinteria-41-9062/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Carpinter%C3%ADa%2041%2C%20Calle%20del%20Esp%C3%ADritu%20Santo%2041%2C%2028004%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 90 €/mes o 900 €/año</summary><ol><li>Entra con la demo de Carpintería 41 abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para Carpintería 41; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Quien te busca en el móvil no encuentra tu web; con esta, te piden presupuesto con fotos y solo te desplazas a los trabajos que valen la pena.</li><li>Enséñale el presupuesto con fotos y cómo le llegan los avisos aunque esté en una obra.</li><li>Pregúntale cuántos trabajos pierde por no poder coger el teléfono en una obra, y escucha.</li><li>El trato: Te la monto gratis. Son 90 € al mes con IVA, sin permanencia, o 900 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Carpintería 41">
+  </article>
+  <article class="parada" id="p-osm-n3371729061" data-id="osm-n3371729061">
+    <div class="arriba"><span class="num">19</span><span class="hora">14:57</span><span>Taller mecánico</span><span class="precio">90 €/mes</span></div>
+    <h3>Talleres Osada</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, tus clientes ven cómo va su coche sin llamarte y aceptan los presupuestos desde el móvil.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Talleres%20Osada%2C%20Calle%20de%20Pozas%2018%2C%2028004%20Madrid" target="_blank" rel="noopener">Calle de Pozas 18, 28004 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/talleres-osada-9061/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Talleres%20Osada%2C%20Calle%20de%20Pozas%2018%2C%2028004%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 90 €/mes o 900 €/año</summary><ol><li>Entra con la demo de Talleres Osada abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para Talleres Osada; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Quien te busca en el móvil no encuentra tu web; con esta, tus clientes ven cómo va su coche sin llamarte y aceptan los presupuestos desde el móvil.</li><li>Enséñale el seguimiento del coche: él toca un botón y ve en tu móvil lo que le llega al cliente.</li><li>Pregúntale cuántas veces al día le llaman para preguntar cómo va un coche, y escucha.</li><li>El trato: Te la monto gratis. Son 90 € al mes con IVA, sin permanencia, o 900 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Talleres Osada">
+  </article>
+  <article class="parada" id="p-osm-n12986410624" data-id="osm-n12986410624">
+    <div class="arriba"><span class="num">20</span><span class="hora">15:03</span><span>Peluquería y estética</span><span class="precio">50 €/mes</span></div>
+    <h3>Edina</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Edina%2C%20Calle%20del%20Esp%C3%ADritu%20Santo%2C%2028004%20Madrid" target="_blank" rel="noopener">Calle del Espíritu Santo, 28004 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/edina-0624/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Edina%2C%20Calle%20del%20Esp%C3%ADritu%20Santo%2C%2028004%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 50 €/mes o 500 €/año</summary><ol><li>Entra con la demo de Edina abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para Edina; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Quien te busca en el móvil no encuentra tu web; con esta, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</li><li>Enséñale la carta de servicios con precios, la reserva 24/7 sin comisiones y el recordatorio.</li><li>Pregúntale cómo gestiona ahora las citas y si usa Booksy, Treatwell o Fresha, y escucha.</li><li>El trato: Te la monto gratis. Son 50 € al mes con IVA, sin permanencia, o 500 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Edina">
+  </article>
+  <article class="parada" id="p-osm-n2653752280" data-id="osm-n2653752280">
+    <div class="arriba"><span class="num">21</span><span class="hora">15:09</span><span>Peluquería y estética</span><span class="precio">50 €/mes</span></div>
+    <h3>Q &amp; L</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Q%20%26%20L%2C%20Calle%20de%20San%20Bernardo%2058%2C%2028015%20Madrid" target="_blank" rel="noopener">Calle de San Bernardo 58, 28015 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Hoy: 10:00–21:00</span></p>
+<p class="dato"><b>Tel.</b><a href="tel:+34625876096">625 876 096</a></p>    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/q-l-2280/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Q%20%26%20L%2C%20Calle%20de%20San%20Bernardo%2058%2C%2028015%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 50 €/mes o 500 €/año</summary><ol><li>Entra con la demo de Q &amp; L abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para Q &amp; L; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Quien te busca en el móvil no encuentra tu web; con esta, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</li><li>Enséñale la carta de servicios con precios, la reserva 24/7 sin comisiones y el recordatorio.</li><li>Pregúntale cómo gestiona ahora las citas y si usa Booksy, Treatwell o Fresha, y escucha.</li><li>El trato: Te la monto gratis. Son 50 € al mes con IVA, sin permanencia, o 500 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Q &amp; L">
+  </article>
+  <article class="parada" id="p-osm-n3359348278" data-id="osm-n3359348278">
+    <div class="arriba"><span class="num">22</span><span class="hora">15:16</span><span>Reformas y reparaciones</span><span class="precio">90 €/mes</span></div>
+    <h3>Electricidad</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, te piden presupuesto con fotos y solo te desplazas a los trabajos que valen la pena.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Electricidad%2C%20Calle%20de%20Noviciado%204%2C%2028015%20Madrid" target="_blank" rel="noopener">Calle de Noviciado 4, 28015 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/electricidad-8278/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Electricidad%2C%20Calle%20de%20Noviciado%204%2C%2028015%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 90 €/mes o 900 €/año</summary><ol><li>Entra con la demo de Electricidad abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para Electricidad; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Quien te busca en el móvil no encuentra tu web; con esta, te piden presupuesto con fotos y solo te desplazas a los trabajos que valen la pena.</li><li>Enséñale el presupuesto con fotos y cómo le llegan los avisos aunque esté en una obra.</li><li>Pregúntale cuántos trabajos pierde por no poder coger el teléfono en una obra, y escucha.</li><li>El trato: Te la monto gratis. Son 90 € al mes con IVA, sin permanencia, o 900 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Electricidad">
+  </article>
+  <article class="parada" id="p-osm-n8121328994" data-id="osm-n8121328994">
+    <div class="arriba"><span class="num">23</span><span class="hora">15:22</span><span>Reformas y reparaciones</span><span class="precio">90 €/mes</span></div>
+    <h3>Fontanería Tory</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, te piden presupuesto con fotos y solo te desplazas a los trabajos que valen la pena.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Fontaner%C3%ADa%20Tory%2C%20Calle%20de%20Noviciado%2010%2C%2028015%20Madrid" target="_blank" rel="noopener">Calle de Noviciado 10, 28015 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/fontaneria-tory-8994/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Fontaner%C3%ADa%20Tory%2C%20Calle%20de%20Noviciado%2010%2C%2028015%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 90 €/mes o 900 €/año</summary><ol><li>Entra con la demo de Fontanería Tory abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para Fontanería Tory; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Quien te busca en el móvil no encuentra tu web; con esta, te piden presupuesto con fotos y solo te desplazas a los trabajos que valen la pena.</li><li>Enséñale el presupuesto con fotos y cómo le llegan los avisos aunque esté en una obra.</li><li>Pregúntale cuántos trabajos pierde por no poder coger el teléfono en una obra, y escucha.</li><li>El trato: Te la monto gratis. Son 90 € al mes con IVA, sin permanencia, o 900 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Fontanería Tory">
+  </article>
+  <article class="parada" id="p-osm-n3239550293" data-id="osm-n3239550293">
+    <div class="arriba"><span class="num">24</span><span class="hora">15:28</span><span>Peluquería y estética</span><span class="precio">50 €/mes</span></div>
+    <h3>The Noviciado</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Noviciado%2C%20Calle%20de%20Noviciado%2C%2028015%20Madrid" target="_blank" rel="noopener">Calle de Noviciado, 28015 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/the-noviciado-0293/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Noviciado%2C%20Calle%20de%20Noviciado%2C%2028015%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 50 €/mes o 500 €/año</summary><ol><li>Entra con la demo de The Noviciado abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para The Noviciado; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Quien te busca en el móvil no encuentra tu web; con esta, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</li><li>Enséñale la carta de servicios con precios, la reserva 24/7 sin comisiones y el recordatorio.</li><li>Pregúntale cómo gestiona ahora las citas y si usa Booksy, Treatwell o Fresha, y escucha.</li><li>El trato: Te la monto gratis. Son 50 € al mes con IVA, sin permanencia, o 500 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de The Noviciado">
+  </article>
+  <article class="parada" id="p-osm-n8125036032" data-id="osm-n8125036032">
+    <div class="arriba"><span class="num">25</span><span class="hora">15:35</span><span>Peluquería y estética</span><span class="precio">50 €/mes</span></div>
+    <h3>NiM Salón</h3>
+    <span class="diag">Su web no permite reservar online</span>
+    <p class="gancho">Tu web no deja reservar online; con esta, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=NiM%20Sal%C3%B3n%2C%20Calle%20de%20San%20Vicente%20Ferrer%2063%2C%2028015%20Madrid" target="_blank" rel="noopener">Calle de San Vicente Ferrer 63, 28015 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+<p class="dato"><b>Tel.</b><a href="tel:+34912215350">912 21 53 50</a></p>    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/nim-salon-6032/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=NiM%20Sal%C3%B3n%2C%20Calle%20de%20San%20Vicente%20Ferrer%2063%2C%2028015%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 50 €/mes o 500 €/año</summary><ol><li>Entra con la demo de NiM Salón abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para NiM Salón; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Tu web no deja reservar online; con esta, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</li><li>Enséñale la carta de servicios con precios, la reserva 24/7 sin comisiones y el recordatorio.</li><li>Pregúntale cómo gestiona ahora las citas y si usa Booksy, Treatwell o Fresha, y escucha.</li><li>El trato: Te la monto gratis. Son 50 € al mes con IVA, sin permanencia, o 500 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de NiM Salón">
+  </article>
+  <article class="parada" id="p-osm-n8121151317" data-id="osm-n8121151317">
+    <div class="arriba"><span class="num">26</span><span class="hora">15:42</span><span>Clínica dental</span><span class="precio">90 €/mes</span></div>
+    <h3>Alicia Fernández</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, los pacientes piden cita a cualquier hora y el recordatorio por WhatsApp evita los plantones.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Alicia%20Fern%C3%A1ndez%2C%20Calle%20de%20la%20Palma%2065%2C%2028015%20Madrid" target="_blank" rel="noopener">Calle de la Palma 65, 28015 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/alicia-fernandez-1317/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Alicia%20Fern%C3%A1ndez%2C%20Calle%20de%20la%20Palma%2065%2C%2028015%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 90 €/mes o 900 €/año</summary><ol><li>Entra con la demo de Alicia Fernández abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para Alicia Fernández; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Quien te busca en el móvil no encuentra tu web; con esta, los pacientes piden cita a cualquier hora y el recordatorio por WhatsApp evita los plantones.</li><li>Enséñale la cita online y el recordatorio por WhatsApp que evita las citas perdidas.</li><li>Pregúntale cuántos pacientes al mes les dejan plantados sin avisar, y escucha.</li><li>El trato: Te la monto gratis. Son 90 € al mes con IVA, sin permanencia, o 900 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Alicia Fernández">
+  </article>
+  <article class="parada" id="p-osm-n8121145214" data-id="osm-n8121145214">
+    <div class="arriba"><span class="num">27</span><span class="hora">15:48</span><span>Centro deportivo</span><span class="precio">50 €/mes</span></div>
+    <h3>Soho Studio</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, la gente reserva su clase de prueba y sus clases desde el móvil.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Soho%20Studio%2C%20Calle%20de%20la%20Palma%2060%2C%2028015%20Madrid" target="_blank" rel="noopener">Calle de la Palma 60, 28015 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/soho-studio-5214/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Soho%20Studio%2C%20Calle%20de%20la%20Palma%2060%2C%2028015%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 50 €/mes o 500 €/año</summary><ol><li>Entra con la demo de Soho Studio abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para Soho Studio; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Quien te busca en el móvil no encuentra tu web; con esta, la gente reserva su clase de prueba y sus clases desde el móvil.</li><li>Enséñale la clase de prueba online y la reserva de clases desde el móvil.</li><li>Pregúntale cómo les llegan los socios nuevos y cómo se reservan ahora las clases, y escucha.</li><li>El trato: Te la monto gratis. Son 50 € al mes con IVA, sin permanencia, o 500 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Soho Studio">
+  </article>
+  <article class="parada" id="p-osm-n8121145206" data-id="osm-n8121145206">
+    <div class="arriba"><span class="num">28</span><span class="hora">15:54</span><span>Peluquería y estética</span><span class="precio">50 €/mes</span></div>
+    <h3>La Nueva Perfecta</h3>
+    <span class="diag web">Su web ya permite reservar</span>
+    <p class="gancho">Tu web ya deja reservar; lo que te añado es que tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=La%20Nueva%20Perfecta%2C%20Calle%20de%20la%20Palma%2058%2C%2028015%20Madrid" target="_blank" rel="noopener">Calle de la Palma 58, 28015 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/la-nueva-perfecta-5206/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=La%20Nueva%20Perfecta%2C%20Calle%20de%20la%20Palma%2058%2C%2028015%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <details class="guion"><summary>Qué decir · 50 €/mes o 500 €/año</summary><ol><li>Entra con la demo de La Nueva Perfecta abierta en el móvil: «Hola, soy David. He preparado una propuesta de web para La Nueva Perfecta; te la enseño en dos minutos».</li><li>Por qué vienes, en una frase: Tu web ya deja reservar; lo que te añado es que tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</li><li>Enséñale la carta de servicios con precios, la reserva 24/7 sin comisiones y el recordatorio.</li><li>Pregúntale cómo gestiona ahora las citas y si usa Booksy, Treatwell o Fresha, y escucha.</li><li>El trato: Te la monto gratis. Son 50 € al mes con IVA, sin permanencia, o 500 € el año entero (dos meses gratis). El primer mes se paga cuando la web ya está funcionando, y si en 30 días no te convence, te devuelvo el dinero.</li><li>Si dice que sí, marca «Vendido». Si lo tiene que pensar, déjale tu WhatsApp (682 498 405) y marca «Interesado».</li></ol></details>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de La Nueva Perfecta">
+  </article>
+</main>
+<footer class="pie"><div class="dentro">
+  <a class="enviar" id="enviar" href="https://wa.me/34682498405" target="_blank" rel="noopener">Enviarme el resumen por WhatsApp</a>
+  <small id="cuenta">Marca cada parada; las marcas se quedan guardadas en este móvil.</small>
+  <button type="button" id="borrar">Borrar todas las marcas</button>
+</div></footer>
+<script id="paradas" type="application/json">["osm-n266169121", "osm-n2678581205", "osm-n14290817181", "osm-n9828711117", "osm-n2665127470", "osm-n8097336084", "osm-n3361634131", "osm-n3361624783", "osm-n2717099629", "osm-n3361624780", "osm-n8097159804", "osm-n4874423216", "osm-n266170046", "osm-n266169676", "osm-n3371729070", "osm-n3729743986", "osm-n6967224686", "osm-n3371729062", "osm-n3371729061", "osm-n12986410624", "osm-n2653752280", "osm-n3359348278", "osm-n8121328994", "osm-n3239550293", "osm-n8125036032", "osm-n8121151317", "osm-n8121145214", "osm-n8121145206"]</script>
+<script>
+"use strict";
+const CLAVE = "ruta-frm8sr5pvqjvwsjfyvxtspjkfi04nf0k", TITULO = "martes 1 de diciembre (Centro)";
+const NOMBRES = {visitada: "Visitada", interesado: "Interesado", vendido: "Vendido", no_interesa: "No le interesa"};
+const IDS = JSON.parse(document.getElementById("paradas").textContent);
+let estado = {};
+try { estado = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch (e) { estado = {}; }
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) {} };
+function pintar() {
+  let marcadas = 0;
+  for (const art of document.querySelectorAll(".parada")) {
+    const e = estado[art.dataset.id] || {};
+    art.dataset.marca = e.m || "";
+    art.querySelectorAll(".marcas button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === e.m)));
+    const nota = art.querySelector(".nota");
+    if (document.activeElement !== nota) nota.value = e.nota || "";
+    if (e.m) marcadas++;
+  }
+  document.getElementById("progreso").textContent = `${marcadas} de ${IDS.length} marcados`;
+  document.getElementById("barra").style.width = `${Math.round(100 * marcadas / Math.max(1, IDS.length))}%`;
+  const lineas = [`Ruta del ${TITULO}`];
+  for (const art of document.querySelectorAll(".parada")) {
+    const e = estado[art.dataset.id];
+    if (e && e.m) lineas.push(`${NOMBRES[e.m]}: ${art.querySelector("h3").textContent} [${art.dataset.id}]${e.nota ? " — " + e.nota : ""}`);
+  }
+  lineas.push(`Sin marcar: ${IDS.length - marcadas} de ${IDS.length}`);
+  document.getElementById("enviar").href = `https://wa.me/34682498405?text=${encodeURIComponent(lineas.join("\n"))}`;
+  document.getElementById("cuenta").textContent = marcadas ? `El resumen lleva ${marcadas} paradas marcadas. Pégalo después en /webs/ («Resultado de la ruta»).` : "Marca cada parada; las marcas se quedan guardadas en este móvil.";
+}
+document.addEventListener("click", ev => {
+  const b = ev.target.closest(".marcas button"); if (!b) return;
+  const id = b.closest(".parada").dataset.id, e = estado[id] || {};
+  e.m = e.m === b.dataset.m ? "" : b.dataset.m;
+  estado[id] = e; guardar(); pintar();
+});
+document.addEventListener("input", ev => {
+  const n = ev.target.closest(".nota"); if (!n) return;
+  const id = n.closest(".parada").dataset.id;
+  estado[id] = {...(estado[id] || {}), nota: n.value.trim().slice(0, 200)}; guardar(); pintar();
+});
+document.getElementById("borrar").addEventListener("click", () => { if (confirm("¿Borrar todas las marcas de esta ruta?")) { estado = {}; guardar(); pintar(); } });
+pintar();
+</script>
+</body>
+</html>
