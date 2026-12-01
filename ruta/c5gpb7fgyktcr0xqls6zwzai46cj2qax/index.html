@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#14213d">
+<title>Ruta · Miércoles 2 de diciembre · Chamartín</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%2314213d%22/%3E%3C/svg%3E">
+<style>
+:root{--tinta:#14213d;--papel:#f4f2ee;--tarjeta:#fff;--linea:#e2ded6;--suave:#606773;--acento:#e76f51;--ok:#2a9d8f;--int:#e9c46a;--ven:#264653;--no:#9b2226;
+  --f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.45 var(--f);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.cab{position:sticky;top:0;z-index:5;background:var(--tinta);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+.cab h1{margin:0;font-size:19px;line-height:1.2}
+.cab p{margin:3px 0 0;color:#c9d0de;font-size:13.5px}
+.barra{height:6px;background:rgba(255,255,255,.15);border-radius:9px;margin-top:9px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--acento);transition:width .3s}
+main{padding:12px 12px 140px;max-width:640px;margin:0 auto}
+.nota-dia{background:#fff6e5;border:1px solid #f1d9a8;border-radius:12px;padding:10px 12px;font-size:14px;margin:4px 0 12px}
+.tramo{margin:18px 4px 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.tramo h2{margin:0;font-size:17px}
+.tramo span{color:var(--suave);font-size:13.5px}
+.mapas{display:flex;flex-wrap:wrap;gap:6px;margin:0 4px 10px}
+.mapas a{font-size:13px;font-weight:600;text-decoration:none;border:1.5px solid var(--linea);background:#fff;border-radius:999px;padding:6px 11px}
+.parada{background:var(--tarjeta);border:1px solid var(--linea);border-radius:16px;padding:14px 14px 12px;margin-bottom:10px;box-shadow:0 1px 3px rgba(20,33,61,.05)}
+.parada[data-marca=visitada]{border-left:6px solid var(--ok)}
+.parada[data-marca=interesado]{border-left:6px solid var(--int)}
+.parada[data-marca=vendido]{border-left:6px solid var(--ven);background:#eef6f7}
+.parada[data-marca=no_interesa]{opacity:.62}
+.arriba{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--suave)}
+.num{width:28px;height:28px;border-radius:50%;background:var(--tinta);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.hora{font-weight:700;color:var(--tinta);font-variant-numeric:tabular-nums}
+.precio{margin-left:auto;font-weight:700;color:var(--tinta);white-space:nowrap}
+.parada h3{margin:8px 0 4px;font-size:19px;line-height:1.2}
+.diag{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#fde8e2;color:#8a2d14}
+.diag.web{background:#e4f1ef;color:#1d5f56}
+.gancho{margin:9px 0 10px;padding:9px 11px;border-radius:10px;background:#f6f3ec;font-size:15px}
+.dato{display:flex;gap:8px;margin:4px 0;font-size:14.5px}
+.dato b{min-width:20px;color:var(--suave);font-weight:600}
+.dato a{text-decoration:underline;text-underline-offset:3px}
+.botones{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
+.botones a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px}
+.demo{background:var(--acento);color:#fff}
+.llegar{border:1.5px solid var(--tinta)}
+details.guion{margin:10px 0 0;font-size:14.5px}
+details.guion summary{cursor:pointer;font-weight:700;color:var(--suave)}
+details.guion ol{margin:8px 0 0;padding-left:20px}
+details.guion li{margin-bottom:6px}
+.marcas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.marcas button{font:600 13px var(--f);min-height:46px;border-radius:11px;border:1.5px solid var(--linea);background:#fff;color:var(--tinta);cursor:pointer;padding:4px}
+.marcas button[aria-pressed=true][data-m=visitada]{background:var(--ok);border-color:var(--ok);color:#fff}
+.marcas button[aria-pressed=true][data-m=interesado]{background:var(--int);border-color:var(--int)}
+.marcas button[aria-pressed=true][data-m=vendido]{background:var(--ven);border-color:var(--ven);color:#fff}
+.marcas button[aria-pressed=true][data-m=no_interesa]{background:var(--no);border-color:var(--no);color:#fff}
+.nota{width:100%;margin-top:8px;font:15px var(--f);border:1.5px solid var(--linea);border-radius:10px;padding:10px}
+.pie{position:fixed;left:0;right:0;bottom:0;background:rgba(244,242,238,.96);backdrop-filter:blur(8px);border-top:1px solid var(--linea);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.pie .dentro{max-width:640px;margin:0 auto;display:grid;gap:6px}
+.enviar{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:#1f9d55;color:#fff;font-weight:800;font-size:16px;text-decoration:none}
+.pie small{color:var(--suave);text-align:center;font-size:12.5px}
+.pie button{font:600 12.5px var(--f);background:none;border:0;color:var(--suave);text-decoration:underline;cursor:pointer}
+:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="cab">
+  <h1>Miércoles 2 de diciembre · Chamartín</h1>
+  <p>28 negocios · unos 1.8 km a pie · <span id="progreso">0 visitados</span></p>
+  <div class="barra"><i id="barra"></i></div>
+</header>
+<main>
+  <div class="tramo"><h2>Mañana</h2><span>10:00–11:30 · 14 paradas</span></div>
+  <div class="mapas"><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=40.455618,-3.688083&amp;destination=40.459733,-3.685679&amp;waypoints=40.455838,-3.687898%7C40.456541,-3.686729%7C40.457045,-3.687670%7C40.457847,-3.687583%7C40.458652,-3.687401%7C40.458529,-3.686877%7C40.459258,-3.686430%7C40.459621,-3.685682" target="_blank" rel="noopener">Recorrido en Google Maps (1/2)</a><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=40.460586,-3.685160&amp;destination=40.461179,-3.686035&amp;waypoints=40.460622,-3.685848%7C40.460623,-3.685883" target="_blank" rel="noopener">Recorrido en Google Maps (2/2)</a></div>
+  <article class="parada" id="p-osm-n14245706927" data-id="osm-n14245706927">
+    <div class="arriba"><span class="num">1</span><span class="hora">10:00</span><span>Clínica dental</span><span class="precio">90 €/mes</span></div>
+    <h3>Dentis</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, los pacientes piden cita a cualquier hora y el recordatorio por WhatsApp evita los plantones.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Dentis%2C%20Traves%C3%ADa%20del%20Doctor%20Fleming%2C%2028020%20Madrid" target="_blank" rel="noopener">Travesía del Doctor Fleming, 28020 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/dentis-6927/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Dentis%2C%20Traves%C3%ADa%20del%20Doctor%20Fleming%2C%2028020%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Dentis">
+  </article>
+  <article class="parada" id="p-osm-n14245550681" data-id="osm-n14245550681">
+    <div class="arriba"><span class="num">2</span><span class="hora">10:06</span><span>Centro deportivo</span><span class="precio">50 €/mes</span></div>
+    <h3>Mind Body Wellness Center</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, la gente reserva su clase de prueba y sus clases desde el móvil.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Mind%20Body%20Wellness%20Center%2C%20Calle%20Profesor%20Waksman%2C%2028020%20Madrid" target="_blank" rel="noopener">Calle Profesor Waksman, 28020 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/mind-body-wellness-center-0681/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Mind%20Body%20Wellness%20Center%2C%20Calle%20Profesor%20Waksman%2C%2028020%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Mind Body Wellness Center">
+  </article>
+  <article class="parada" id="p-osm-n14245711348" data-id="osm-n14245711348">
+    <div class="arriba"><span class="num">3</span><span class="hora">10:13</span><span>Clínica dental</span><span class="precio">90 €/mes</span></div>
+    <h3>Clínica dental Llidó</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, los pacientes piden cita a cualquier hora y el recordatorio por WhatsApp evita los plantones.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Cl%C3%ADnica%20dental%20Llid%C3%B3%2C%20Calle%20del%20Padre%20Dami%C3%A1n%2C%2028046%20Madrid" target="_blank" rel="noopener">Calle del Padre Damián, 28046 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/clinica-dental-llido-1348/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Cl%C3%ADnica%20dental%20Llid%C3%B3%2C%20Calle%20del%20Padre%20Dami%C3%A1n%2C%2028046%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Clínica dental Llidó">
+  </article>
+  <article class="parada" id="p-osm-n14245688960" data-id="osm-n14245688960">
+    <div class="arriba"><span class="num">4</span><span class="hora">10:20</span><span>Peluquería y estética</span><span class="precio">50 €/mes</span></div>
+    <h3>iriStyle</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=iriStyle%2C%20Calle%20Panam%C3%A1%2C%2028046%20Madrid" target="_blank" rel="noopener">Calle Panamá, 28046 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/iristyle-8960/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=iriStyle%2C%20Calle%20Panam%C3%A1%2C%2028046%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de iriStyle">
+  </article>
+  <article class="parada" id="p-osm-n11224609877" data-id="osm-n11224609877">
+    <div class="arriba"><span class="num">5</span><span class="hora">10:27</span><span>Clínica dental</span><span class="precio">90 €/mes</span></div>
+    <h3>Clínica Dental Flemming</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, los pacientes piden cita a cualquier hora y el recordatorio por WhatsApp evita los plantones.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Cl%C3%ADnica%20Dental%20Flemming%2C%20Calle%20Jos%C3%A9%20L%C3%A1zaro%20Galdiano%2C%2028046%20Madrid" target="_blank" rel="noopener">Calle José Lázaro Galdiano, 28046 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/clinica-dental-flemming-9877/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Cl%C3%ADnica%20Dental%20Flemming%2C%20Calle%20Jos%C3%A9%20L%C3%A1zaro%20Galdiano%2C%2028046%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Clínica Dental Flemming">
+  </article>
+  <article class="parada" id="p-osm-n14160276115" data-id="osm-n14160276115">
+    <div class="arriba"><span class="num">6</span><span class="hora">10:34</span><span>Peluquería y estética</span><span class="precio">50 €/mes</span></div>
+    <h3>d•uñas</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=d%E2%80%A2u%C3%B1as%2C%20Avenida%20de%20Alberto%20Alcocer%2C%2028046%20Madrid" target="_blank" rel="noopener">Avenida de Alberto Alcocer, 28046 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/dunas-6115/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=d%E2%80%A2u%C3%B1as%2C%20Avenida%20de%20Alberto%20Alcocer%2C%2028046%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de d•uñas">
+  </article>
+  <article class="parada" id="p-osm-n4234059509" data-id="osm-n4234059509">
+    <div class="arriba"><span class="num">7</span><span class="hora">10:40</span><span>Inmobiliaria</span><span class="precio">90 €/mes</span></div>
+    <h3>Immobiliaria Arrigain</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, los compradores recorren los pisos desde el móvil y los propietarios piden valoración online.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Immobiliaria%20Arrigain%2C%20Calle%20de%20Juan%20Ram%C3%B3n%20Jim%C3%A9nez%2C%2028046%20Madrid" target="_blank" rel="noopener">Calle de Juan Ramón Jiménez, 28046 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Hoy: 9:00–14:00 y 16:30–19:30</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/immobiliaria-arrigain-9509/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Immobiliaria%20Arrigain%2C%20Calle%20de%20Juan%20Ram%C3%B3n%20Jim%C3%A9nez%2C%2028046%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Immobiliaria Arrigain">
+  </article>
+  <article class="parada" id="p-osm-n14160273637" data-id="osm-n14160273637">
+    <div class="arriba"><span class="num">8</span><span class="hora">10:47</span><span>Fisioterapia</span><span class="precio">90 €/mes</span></div>
+    <h3>Resorespy</h3>
+    <span class="diag">Su web no permite reservar online</span>
+    <p class="gancho">Tu web no deja reservar online; con esta, tus pacientes reservan solos, llevas los bonos sin papeles y no sueltas la camilla para coger el teléfono.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Resorespy%2C%20Calle%20de%20Juan%20Ram%C3%B3n%20Jim%C3%A9nez%2C%2028046%20Madrid" target="_blank" rel="noopener">Calle de Juan Ramón Jiménez, 28046 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/resorespy-3637/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Resorespy%2C%20Calle%20de%20Juan%20Ram%C3%B3n%20Jim%C3%A9nez%2C%2028046%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Resorespy">
+  </article>
+  <article class="parada" id="p-osm-n14245714625" data-id="osm-n14245714625">
+    <div class="arriba"><span class="num">9</span><span class="hora">10:53</span><span>Peluquería y estética</span><span class="precio">50 €/mes</span></div>
+    <h3>Cherry’s Angel</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Cherry%E2%80%99s%20Angel%2C%20Calle%20del%20Padre%20Dami%C3%A1n%2C%2028046%20Madrid" target="_blank" rel="noopener">Calle del Padre Damián, 28046 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/cherrys-angel-4625/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Cherry%E2%80%99s%20Angel%2C%20Calle%20del%20Padre%20Dami%C3%A1n%2C%2028046%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Cherry’s Angel">
+  </article>
+  <article class="parada" id="p-osm-n14245720701" data-id="osm-n14245720701">
+    <div class="arriba"><span class="num">10</span><span class="hora">10:59</span><span>Fisioterapia</span><span class="precio">90 €/mes</span></div>
+    <h3>Physiology</h3>
+    <span class="diag web">Su web ya permite reservar</span>
+    <p class="gancho">Tu web ya deja reservar; lo que te añado es que tus pacientes reservan solos, llevas los bonos sin papeles y no sueltas la camilla para coger el teléfono.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Physiology%2C%20Calle%20del%20Padre%20Dami%C3%A1n%2C%2028046%20Madrid" target="_blank" rel="noopener">Calle del Padre Damián, 28046 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/physiology-0701/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Physiology%2C%20Calle%20del%20Padre%20Dami%C3%A1n%2C%2028046%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Physiology">
+  </article>
+  <article class="parada" id="p-osm-n14245714559" data-id="osm-n14245714559">
+    <div class="arriba"><span class="num">11</span><span class="hora">11:06</span><span>Academia</span><span class="precio">50 €/mes</span></div>
+    <h3>Tech brain academy</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, los alumnos reservan su clase de prueba y se apuntan online, también fuera de horario.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Tech%20brain%20academy%2C%20Calle%20del%20Padre%20Dami%C3%A1n%2C%2028046%20Madrid" target="_blank" rel="noopener">Calle del Padre Damián, 28046 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/tech-brain-academy-4559/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Tech%20brain%20academy%2C%20Calle%20del%20Padre%20Dami%C3%A1n%2C%2028046%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Tech brain academy">
+  </article>
+  <article class="parada" id="p-osm-n14138296761" data-id="osm-n14138296761">
+    <div class="arriba"><span class="num">12</span><span class="hora">11:12</span><span>Fisioterapia</span><span class="precio">90 €/mes</span></div>
+    <h3>Asanarte</h3>
+    <span class="diag web">Su web ya permite reservar</span>
+    <p class="gancho">Tu web ya deja reservar; lo que te añado es que tus pacientes reservan solos, llevas los bonos sin papeles y no sueltas la camilla para coger el teléfono.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Asanarte%2C%20Calle%20del%20General%20Gallegos%2C%2028046%20Madrid" target="_blank" rel="noopener">Calle del General Gallegos, 28046 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+<p class="dato"><b>Tel.</b><a href="tel:+34910660911">910 66 09 11</a></p>    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/asanarte-6761/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Asanarte%2C%20Calle%20del%20General%20Gallegos%2C%2028046%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Asanarte">
+  </article>
+  <article class="parada" id="p-osm-n14138296762" data-id="osm-n14138296762">
+    <div class="arriba"><span class="num">13</span><span class="hora">11:18</span><span>Peluquería y estética</span><span class="precio">50 €/mes</span></div>
+    <h3>Rafaello peluquero</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Rafaello%20peluquero%2C%20Calle%20del%20General%20Gallegos%2C%2028046%20Madrid" target="_blank" rel="noopener">Calle del General Gallegos, 28046 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/rafaello-peluquero-6762/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Rafaello%20peluquero%2C%20Calle%20del%20General%20Gallegos%2C%2028046%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Rafaello peluquero">
+  </article>
+  <article class="parada" id="p-osm-n14245717600" data-id="osm-n14245717600">
+    <div class="arriba"><span class="num">14</span><span class="hora">11:24</span><span>Clínica dental</span><span class="precio">90 €/mes</span></div>
+    <h3>Madariaga-Humbrías</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, los pacientes piden cita a cualquier hora y el recordatorio por WhatsApp evita los plantones.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Madariaga-Humbr%C3%ADas%2C%20Calle%20del%20General%20Gallegos%203%2C%2028046%20Madrid" target="_blank" rel="noopener">Calle del General Gallegos 3, 28046 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/madariaga-humbrias-7600/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Madariaga-Humbr%C3%ADas%2C%20Calle%20del%20General%20Gallegos%203%2C%2028046%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Madariaga-Humbrías">
+  </article>
+  <div class="tramo"><h2>Tarde</h2><span>14:30–16:00 · 14 paradas</span></div>
+  <div class="mapas"><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=40.462518,-3.685676&amp;destination=40.461346,-3.688433&amp;waypoints=40.462754,-3.686699%7C40.462606,-3.686715%7C40.461690,-3.687968%7C40.461194,-3.687212%7C40.461066,-3.687051%7C40.460676,-3.687725%7C40.460604,-3.687737%7C40.460753,-3.688082" target="_blank" rel="noopener">Recorrido en Google Maps (1/2)</a><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=40.461591,-3.689106&amp;destination=40.459419,-3.688750&amp;waypoints=40.460634,-3.688560%7C40.460183,-3.689223" target="_blank" rel="noopener">Recorrido en Google Maps (2/2)</a></div>
+  <article class="parada" id="p-osm-n14112219366" data-id="osm-n14112219366">
+    <div class="arriba"><span class="num">15</span><span class="hora">14:30</span><span>Centro deportivo</span><span class="precio">50 €/mes</span></div>
+    <h3>Woman Estudio B3B</h3>
+    <span class="diag web">Su web ya permite reservar clases</span>
+    <p class="gancho">Tu web ya deja reservar clases; lo que te añado es que la gente reserva su clase de prueba y sus clases desde el móvil.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Woman%20Estudio%20B3B%2C%20Calle%20de%20Pedro%20de%20Muguruza%205%2C%2028046%20Madrid" target="_blank" rel="noopener">Calle de Pedro de Muguruza 5, 28046 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/woman-estudio-b3b-9366/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Woman%20Estudio%20B3B%2C%20Calle%20de%20Pedro%20de%20Muguruza%205%2C%2028046%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Woman Estudio B3B">
+  </article>
+  <article class="parada" id="p-osm-n14112217459" data-id="osm-n14112217459">
+    <div class="arriba"><span class="num">16</span><span class="hora">14:37</span><span>Centro deportivo</span><span class="precio">50 €/mes</span></div>
+    <h3>Rubén Jiménez Fitness Boutique</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, la gente reserva su clase de prueba y sus clases desde el móvil.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Rub%C3%A9n%20Jim%C3%A9nez%20Fitness%20Boutique%2C%20Calle%20de%20Juan%20Ram%C3%B3n%20Jim%C3%A9nez%2C%2028046%20Madrid" target="_blank" rel="noopener">Calle de Juan Ramón Jiménez, 28046 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Hoy: 7:00–22:00</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/ruben-jimenez-fitness-boutique-7459/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Rub%C3%A9n%20Jim%C3%A9nez%20Fitness%20Boutique%2C%20Calle%20de%20Juan%20Ram%C3%B3n%20Jim%C3%A9nez%2C%2028046%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Rubén Jiménez Fitness Boutique">
+  </article>
+  <article class="parada" id="p-osm-n14112223451" data-id="osm-n14112223451">
+    <div class="arriba"><span class="num">17</span><span class="hora">14:43</span><span>Centro deportivo</span><span class="precio">50 €/mes</span></div>
+    <h3>En Form</h3>
+    <span class="diag web">Su web ya permite reservar clases</span>
+    <p class="gancho">Tu web ya deja reservar clases; lo que te añado es que la gente reserva su clase de prueba y sus clases desde el móvil.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=En%20Form%2C%20Calle%20de%20Juan%20Ram%C3%B3n%20Jim%C3%A9nez%2C%2028046%20Madrid" target="_blank" rel="noopener">Calle de Juan Ramón Jiménez, 28046 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/en-form-3451/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=En%20Form%2C%20Calle%20de%20Juan%20Ram%C3%B3n%20Jim%C3%A9nez%2C%2028046%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de En Form">
+  </article>
+  <article class="parada" id="p-osm-n14113279291" data-id="osm-n14113279291">
+    <div class="arriba"><span class="num">18</span><span class="hora">14:50</span><span>Barbería</span><span class="precio">50 €/mes</span></div>
+    <h3>Iroco Barber Club</h3>
+    <span class="diag">Su web depende de Booksy, que le cobra comisión o cuota</span>
+    <p class="gancho">Pagas comisión por cada reserva; con tu propia web, tus clientes reservan a cualquier hora sin llamarte y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Iroco%20Barber%20Club%2C%20Calle%20del%20Doctor%20Fleming%2C%2028046%20Madrid" target="_blank" rel="noopener">Calle del Doctor Fleming, 28046 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Hoy: 10:00–21:00</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/iroco-barber-club-9291/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Iroco%20Barber%20Club%2C%20Calle%20del%20Doctor%20Fleming%2C%2028046%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Iroco Barber Club">
+  </article>
+  <article class="parada" id="p-osm-n14139833348" data-id="osm-n14139833348">
+    <div class="arriba"><span class="num">19</span><span class="hora">14:57</span><span>Peluquería y estética</span><span class="precio">50 €/mes</span></div>
+    <h3>Bravura estética</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Bravura%20est%C3%A9tica%2C%20Calle%20de%20Juan%20Ram%C3%B3n%20Jim%C3%A9nez%2C%2028046%20Madrid" target="_blank" rel="noopener">Calle de Juan Ramón Jiménez, 28046 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/bravura-estetica-3348/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Bravura%20est%C3%A9tica%2C%20Calle%20de%20Juan%20Ram%C3%B3n%20Jim%C3%A9nez%2C%2028046%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Bravura estética">
+  </article>
+  <article class="parada" id="p-osm-n14245714556" data-id="osm-n14245714556">
+    <div class="arriba"><span class="num">20</span><span class="hora">15:03</span><span>Peluquería y estética</span><span class="precio">50 €/mes</span></div>
+    <h3>Buckles</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Buckles%2C%20Calle%20de%20Juan%20Ram%C3%B3n%20Jim%C3%A9nez%2C%2028046%20Madrid" target="_blank" rel="noopener">Calle de Juan Ramón Jiménez, 28046 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/buckles-4556/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Buckles%2C%20Calle%20de%20Juan%20Ram%C3%B3n%20Jim%C3%A9nez%2C%2028046%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Buckles">
+  </article>
+  <article class="parada" id="p-osm-n14113308111" data-id="osm-n14113308111">
+    <div class="arriba"><span class="num">21</span><span class="hora">15:09</span><span>Peluquería y estética</span><span class="precio">50 €/mes</span></div>
+    <h3>Nails Chicpoint</h3>
+    <span class="diag">Su web no permite reservar online</span>
+    <p class="gancho">Tu web no deja reservar online; con esta, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Nails%20Chicpoint%2C%20Calle%20del%20Doctor%20Fleming%2C%2028046%20Madrid" target="_blank" rel="noopener">Calle del Doctor Fleming, 28046 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+<p class="dato"><b>Tel.</b><a href="tel:+34683622732">683 622 732</a></p>    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/nails-chicpoint-8111/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Nails%20Chicpoint%2C%20Calle%20del%20Doctor%20Fleming%2C%2028046%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Nails Chicpoint">
+  </article>
+  <article class="parada" id="p-osm-n14113277015" data-id="osm-n14113277015">
+    <div class="arriba"><span class="num">22</span><span class="hora">15:15</span><span>Clínica dental</span><span class="precio">90 €/mes</span></div>
+    <h3>Hernández-Franch clínica odontológica</h3>
+    <span class="diag web">Su web ya permite pedir cita</span>
+    <p class="gancho">Tu web ya deja pedir cita; lo que te añado es que los pacientes piden cita a cualquier hora y el recordatorio por WhatsApp evita los plantones.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Hern%C3%A1ndez-Franch%20cl%C3%ADnica%20odontol%C3%B3gica%2C%20Calle%20de%20Juan%20Hurtado%20de%20Mendoza%2C%2028046%20Madrid" target="_blank" rel="noopener">Calle de Juan Hurtado de Mendoza, 28046 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+<p class="dato"><b>Tel.</b><a href="tel:+34615221074">615 221 074</a></p>    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/hernandez-franch-clinica-odontologica-7015/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Hern%C3%A1ndez-Franch%20cl%C3%ADnica%20odontol%C3%B3gica%2C%20Calle%20de%20Juan%20Hurtado%20de%20Mendoza%2C%2028046%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Hernández-Franch clínica odontológica">
+  </article>
+  <article class="parada" id="p-osm-n14113215091" data-id="osm-n14113215091">
+    <div class="arriba"><span class="num">23</span><span class="hora">15:21</span><span>Peluquería y estética</span><span class="precio">50 €/mes</span></div>
+    <h3>Irayma Daza</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Irayma%20Daza%2C%20Calle%20del%20Doctor%20Fleming%2C%2028046%20Madrid" target="_blank" rel="noopener">Calle del Doctor Fleming, 28046 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/irayma-daza-5091/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Irayma%20Daza%2C%20Calle%20del%20Doctor%20Fleming%2C%2028046%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Irayma Daza">
+  </article>
+  <article class="parada" id="p-osm-n14154858870" data-id="osm-n14154858870">
+    <div class="arriba"><span class="num">24</span><span class="hora">15:27</span><span>Clínica dental</span><span class="precio">90 €/mes</span></div>
+    <h3>Clínica de estudios universitarios</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, los pacientes piden cita a cualquier hora y el recordatorio por WhatsApp evita los plantones.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Cl%C3%ADnica%20de%20estudios%20universitarios%2C%20Calle%20de%20Carlos%20Maurr%C3%A1s%2C%2028046%20Madrid" target="_blank" rel="noopener">Calle de Carlos Maurrás, 28046 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/clinica-de-estudios-universitarios-8870/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Cl%C3%ADnica%20de%20estudios%20universitarios%2C%20Calle%20de%20Carlos%20Maurr%C3%A1s%2C%2028046%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Clínica de estudios universitarios">
+  </article>
+  <article class="parada" id="p-osm-n14154856617" data-id="osm-n14154856617">
+    <div class="arriba"><span class="num">25</span><span class="hora">15:34</span><span>Peluquería y estética</span><span class="precio">50 €/mes</span></div>
+    <h3>Colora estética</h3>
+    <span class="diag">No tiene web</span>
+    <p class="gancho">Quien te busca en el móvil no encuentra tu web; con esta, tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Colora%20est%C3%A9tica%2C%20Paseo%20de%20la%20Castellana%2C%2028046%20Madrid" target="_blank" rel="noopener">Paseo de la Castellana, 28046 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/colora-estetica-6617/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Colora%20est%C3%A9tica%2C%20Paseo%20de%20la%20Castellana%2C%2028046%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Colora estética">
+  </article>
+  <article class="parada" id="p-osm-n14154858195" data-id="osm-n14154858195">
+    <div class="arriba"><span class="num">26</span><span class="hora">15:41</span><span>Peluquería y estética</span><span class="precio">50 €/mes</span></div>
+    <h3>Manuel Aranda Aveda</h3>
+    <span class="diag web">Su web ya permite reservar; la web no es segura (sin https): el navegador avisa a los clientes</span>
+    <p class="gancho">Tu web ya deja reservar; lo que te añado es que tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Manuel%20Aranda%20Aveda%2C%20Calle%20de%20Juan%20Hurtado%20de%20Mendoza%2C%2028046%20Madrid" target="_blank" rel="noopener">Calle de Juan Hurtado de Mendoza, 28046 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/manuel-aranda-aveda-8195/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Manuel%20Aranda%20Aveda%2C%20Calle%20de%20Juan%20Hurtado%20de%20Mendoza%2C%2028046%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Manuel Aranda Aveda">
+  </article>
+  <article class="parada" id="p-osm-n14154857084" data-id="osm-n14154857084">
+    <div class="arriba"><span class="num">27</span><span class="hora">15:48</span><span>Peluquería y estética</span><span class="precio">50 €/mes</span></div>
+    <h3>Madrigal</h3>
+    <span class="diag web">Su web ya permite reservar</span>
+    <p class="gancho">Tu web ya deja reservar; lo que te añado es que tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Madrigal%2C%20Paseo%20de%20la%20Castellana%2C%2028046%20Madrid" target="_blank" rel="noopener">Paseo de la Castellana, 28046 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/madrigal-7084/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Madrigal%2C%20Paseo%20de%20la%20Castellana%2C%2028046%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Madrigal">
+  </article>
+  <article class="parada" id="p-osm-n14154861650" data-id="osm-n14154861650">
+    <div class="arriba"><span class="num">28</span><span class="hora">15:54</span><span>Peluquería y estética</span><span class="precio">50 €/mes</span></div>
+    <h3>Centro de estética Alcocer 1</h3>
+    <span class="diag web">Su web ya permite reservar; parece abandonada (el pie dice 2020)</span>
+    <p class="gancho">Tu web ya deja reservar; lo que te añado es que tus clientas reservan a cualquier hora, sin comisiones, y les llega un recordatorio.</p>
+    <p class="dato"><b>Dir.</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Centro%20de%20est%C3%A9tica%20Alcocer%201%2C%20Avenida%20de%20Alberto%20Alcocer%2C%2028046%20Madrid" target="_blank" rel="noopener">Avenida de Alberto Alcocer, 28046 Madrid</a></p>
+    <p class="dato"><b>Hora</b><span>Horario no publicado</span></p>
+    <div class="botones">
+<a class="demo" href="https://webs-madrid.github.io/demos/centro-de-estetica-alcocer-1-1650/" target="_blank" rel="noopener">Abrir su demo</a>      <a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Centro%20de%20est%C3%A9tica%20Alcocer%201%2C%20Avenida%20de%20Alberto%20Alcocer%2C%2028046%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="marcas" role="group" aria-label="Cómo ha ido">
+      <button type="button" data-m="visitada" aria-pressed="false">Visitada</button>
+      <button type="button" data-m="interesado" aria-pressed="false">Interesado</button>
+      <button type="button" data-m="vendido" aria-pressed="false">Vendido</button>
+      <button type="button" data-m="no_interesa" aria-pressed="false">No le interesa</button>
+    </div>
+    <input class="nota" type="text" placeholder="Nota (opcional): vuelve el jueves, habla con la dueña…" aria-label="Nota de Centro de estética Alcocer 1">
+  </article>
+</main>
+<footer class="pie"><div class="dentro">
+  <a class="enviar" id="enviar" href="https://wa.me/34682498405" target="_blank" rel="noopener">Enviarme el resumen por WhatsApp</a>
+  <small id="cuenta">Marca cada parada; las marcas se quedan guardadas en este móvil.</small>
+  <button type="button" id="borrar">Borrar todas las marcas</button>
+</div></footer>
+<script id="paradas" type="application/json">["osm-n14245706927", "osm-n14245550681", "osm-n14245711348", "osm-n14245688960", "osm-n11224609877", "osm-n14160276115", "osm-n4234059509", "osm-n14160273637", "osm-n14245714625", "osm-n14245720701", "osm-n14245714559", "osm-n14138296761", "osm-n14138296762", "osm-n14245717600", "osm-n14112219366", "osm-n14112217459", "osm-n14112223451", "osm-n14113279291", "osm-n14139833348", "osm-n14245714556", "osm-n14113308111", "osm-n14113277015", "osm-n14113215091", "osm-n14154858870", "osm-n14154856617", "osm-n14154858195", "osm-n14154857084", "osm-n14154861650"]</script>
+<script>
+"use strict";
+const CLAVE = "ruta-c5gpb7fgyktcr0xqls6zwzai46cj2qax", TITULO = "mi\u00e9rcoles 2 de diciembre (Chamart\u00edn)";
+const NOMBRES = {visitada: "Visitada", interesado: "Interesado", vendido: "Vendido", no_interesa: "No le interesa"};
+const IDS = JSON.parse(document.getElementById("paradas").textContent);
+let estado = {};
+try { estado = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch (e) { estado = {}; }
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) {} };
+function pintar() {
+  let marcadas = 0;
+  for (const art of document.querySelectorAll(".parada")) {
+    const e = estado[art.dataset.id] || {};
+    art.dataset.marca = e.m || "";
+    art.querySelectorAll(".marcas button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === e.m)));
+    const nota = art.querySelector(".nota");
+    if (document.activeElement !== nota) nota.value = e.nota || "";
+    if (e.m) marcadas++;
+  }
+  document.getElementById("progreso").textContent = `${marcadas} de ${IDS.length} marcados`;
+  document.getElementById("barra").style.width = `${Math.round(100 * marcadas / Math.max(1, IDS.length))}%`;
+  const lineas = [`Ruta del ${TITULO}`];
+  for (const art of document.querySelectorAll(".parada")) {
+    const e = estado[art.dataset.id];
+    if (e && e.m) lineas.push(`${NOMBRES[e.m]}: ${art.querySelector("h3").textContent} [${art.dataset.id}]${e.nota ? " — " + e.nota : ""}`);
+  }
+  lineas.push(`Sin marcar: ${IDS.length - marcadas} de ${IDS.length}`);
+  document.getElementById("enviar").href = `https://wa.me/34682498405?text=${encodeURIComponent(lineas.join("\n"))}`;
+  document.getElementById("cuenta").textContent = marcadas ? `El resumen lleva ${marcadas} paradas marcadas. Pégalo después en /webs/ («Resultado de la ruta»).` : "Marca cada parada; las marcas se quedan guardadas en este móvil.";
+}
+document.addEventListener("click", ev => {
+  const b = ev.target.closest(".marcas button"); if (!b) return;
+  const id = b.closest(".parada").dataset.id, e = estado[id] || {};
+  e.m = e.m === b.dataset.m ? "" : b.dataset.m;
+  estado[id] = e; guardar(); pintar();
+});
+document.addEventListener("input", ev => {
+  const n = ev.target.closest(".nota"); if (!n) return;
+  const id = n.closest(".parada").dataset.id;
+  estado[id] = {...(estado[id] || {}), nota: n.value.trim().slice(0, 200)}; guardar(); pintar();
+});
+document.getElementById("borrar").addEventListener("click", () => { if (confirm("¿Borrar todas las marcas de esta ruta?")) { estado = {}; guardar(); pintar(); } });
+pintar();
+</script>
+</body>
+</html>
